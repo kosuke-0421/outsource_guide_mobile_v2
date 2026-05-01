@@ -1,0 +1,230 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body,html{font-family:'Noto Sans JP',sans-serif;}
+.wrap{width:100%;background:#FFF5EC;padding-bottom:2rem;}
+.hero{padding:1.75rem 1rem 1.5rem;text-align:center;border-bottom:2px solid rgba(255,106,0,0.13);}
+.hero-sub{font-size:11px;font-weight:700;letter-spacing:0.2em;color:#C4906A;margin-bottom:0.5rem;}
+.hero-big{font-size:32px;font-weight:900;line-height:1.15;background:linear-gradient(135deg,#FF4500,#FF8C00,#FFAA00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;}
+.hero-small{font-size:17px;font-weight:900;color:#1A1205;}
+.toc{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:10px;background:#fff;border-bottom:1px solid rgba(255,106,0,0.1);}
+.tb{font-size:10px;font-weight:900;padding:10px 2px;border-radius:8px;border:1.5px solid #FF8C00;color:#FF6A00;background:transparent;cursor:pointer;font-family:'Noto Sans JP',sans-serif;text-align:center;line-height:1.4;transition:background 0.15s,color 0.15s;}
+.tb.on{background:#FF6A00;color:#fff;border-color:#FF6A00;}
+.sec{padding:1.25rem 1rem 0;}
+.eyebrow{display:inline-flex;align-items:center;font-size:10px;font-weight:900;letter-spacing:0.14em;color:#fff;background:linear-gradient(90deg,#FF6A00,#FF8C00);padding:3px 12px;border-radius:20px;margin-bottom:10px;}
+.sec-h{font-size:20px;font-weight:900;color:#1A1205;line-height:1.25;margin-bottom:6px;}
+.sec-p{font-size:13px;color:#6B4C2A;line-height:1.8;margin-bottom:12px;}
+.step-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,140,0,0.1);}
+.step-row:last-child{border-bottom:none;}
+.dot-col{display:flex;flex-direction:column;align-items:center;}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid #FF6A00;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#FF6A00;flex-shrink:0;background:rgba(255,100,0,0.06);}
+.vline{width:1px;flex:1;min-height:8px;margin-top:4px;background:rgba(255,100,0,0.15);}
+.sh{font-size:15px;font-weight:900;color:#1A1205;margin-bottom:4px;line-height:1.3;}
+.sp{font-size:13px;color:#6B4C2A;line-height:1.75;}
+.pill{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;border:1px solid #FF6A00;color:#FF6A00;background:rgba(255,100,0,0.05);}
+.div{height:1px;margin:1.25rem 1rem 0;background:rgba(255,100,0,0.13);}
+.cl-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.cl-ey{font-size:12px;font-weight:700;color:#B07848;}
+.cnt{font-size:12px;font-weight:700;color:#B07848;background:rgba(255,100,0,0.06);padding:4px 12px;border-radius:20px;border:1px solid rgba(255,100,0,0.15);}
+.cnt.done{color:#16A34A;background:rgba(22,163,74,0.07);border-color:rgba(22,163,74,0.25);}
+.card{border:1px solid rgba(255,120,0,0.15);border-radius:10px;background:#fff;margin-bottom:8px;}
+.card.on{border-color:#FF8C00;box-shadow:0 0 0 1px rgba(255,140,0,0.18);}
+.card-hd{display:flex;align-items:center;gap:12px;padding:14px 14px;}
+.ck{width:26px;height:26px;border:2px solid #C4906A;border-radius:5px;flex-shrink:0;cursor:pointer;background:#fff;display:flex;align-items:center;justify-content:center;min-width:26px;}
+.ck.on{background:#FF6A00;border-color:#FF6A00;}
+.ck.on::after{content:'';display:block;width:6px;height:10px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(45deg) translate(-1px,-1px);}
+.ct{font-size:14px;font-weight:900;color:#1A1205;flex:1;line-height:1.35;}
+.cb{padding:0 14px 14px 52px;font-size:13px;color:#6B4C2A;line-height:1.8;}
+.note{margin-top:5px;font-size:12px;color:#B07848;}
+.tip{margin:12px 0 0;padding:14px 14px 14px 16px;background:#fff;border:1px solid rgba(255,120,0,0.15);border-left:3px solid #FF8C00;border-radius:0 10px 10px 0;}
+.tip-lbl{font-size:10px;font-weight:900;letter-spacing:0.18em;color:#FF6A00;margin-bottom:5px;}
+.tip-p{font-size:13px;color:#6B4C2A;line-height:1.8;}
+.spsh{display:flex;align-items:center;gap:12px;margin-top:12px;padding:16px;background:#1A73E8;color:#fff;border:none;border-radius:12px;font-family:'Noto Sans JP',sans-serif;width:100%;text-decoration:none;cursor:pointer;}
+.spsh-ico{font-size:18px;flex-shrink:0;}
+.spsh-main{font-size:14px;font-weight:900;display:block;}
+.spsh-sub{font-size:11px;font-weight:400;opacity:0.85;display:block;margin-top:2px;}
+.ms{border:1px solid rgba(255,120,0,0.15);border-radius:10px;background:#fff;margin-bottom:8px;position:relative;overflow:hidden;}
+.ms::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#FF6A00,#FF8C00);}
+.ms-row{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 14px 18px;}
+.mn{width:28px;height:28px;border-radius:50%;border:1.5px solid #FF6A00;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#FF6A00;flex-shrink:0;background:rgba(255,100,0,0.06);}
+.mh{font-size:15px;font-weight:900;color:#1A1205;margin-bottom:4px;line-height:1.3;}
+.mp{font-size:13px;color:#6B4C2A;line-height:1.75;}
+.tmpl{background:#fff;border:1px solid rgba(255,120,0,0.18);border-radius:10px;overflow:hidden;margin-top:12px;}
+.tmpl-hd{background:linear-gradient(90deg,#FF6A00,#FF8C00);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;}
+.tmpl-ht{font-size:12px;font-weight:900;color:#fff;}
+.cpbtn{font-size:12px;font-weight:900;color:#FF6A00;background:#fff;border:none;border-radius:20px;padding:6px 16px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
+.cpbtn.done{background:#16A34A;color:#fff;}
+.tmpl-bd{padding:1.125rem;font-size:14px;color:#3A2810;line-height:1.85;}
+.tl{display:block;margin-bottom:1em;}
+.url-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin-bottom:1em;}
+.url-lbl{font-size:13px;font-weight:900;color:#6B4C2A;padding-top:2px;}
+.url-box{background:#FFF0E4;border:1px dashed #FF8C00;border-radius:5px;padding:4px 10px;color:#FF5500;font-weight:700;font-size:13px;}
+.note-box{background:#FFF8F2;border:1px solid rgba(255,120,0,0.18);border-radius:8px;padding:12px;margin-bottom:1em;font-size:13px;color:#3A2810;line-height:1.9;}
+.note-ttl{font-size:10px;font-weight:900;letter-spacing:0.12em;color:#FF6A00;margin-bottom:6px;}
+.badge{display:inline-block;font-size:11px;font-weight:900;color:#fff;padding:2px 10px;border-radius:20px;vertical-align:middle;margin-right:6px;}
+.bg{background:#1A73E8;}
+.bo{background:#FF6A00;}
+.fb-grid{display:flex;flex-direction:column;gap:7px;margin-top:12px;}
+.fb-lbl{font-size:11px;font-weight:900;letter-spacing:0.12em;color:#B07848;margin-bottom:4px;}
+.fbi{background:#fff;border:1px solid rgba(255,120,0,0.15);border-radius:10px;overflow:hidden;}
+.fbh{display:flex;align-items:center;padding:14px;cursor:pointer;gap:10px;min-height:52px;}
+.fbt{font-size:10px;font-weight:900;color:#FF6A00;background:rgba(255,100,0,0.07);border:1px solid rgba(255,100,0,0.18);padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+.fbn{font-size:13px;font-weight:900;color:#1A1205;flex:1;line-height:1.3;}
+.fba{font-size:11px;color:#C4906A;transition:transform 0.2s;flex-shrink:0;}
+.fbb{max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
+.fbb.open{max-height:600px;}
+.fbc{padding:14px;font-size:13px;color:#6B4C2A;line-height:1.9;border-top:1px solid rgba(255,120,0,0.1);}
+.fcpbtn{display:inline-block;margin-top:10px;font-size:11px;font-weight:900;color:#FF6A00;background:rgba(255,100,0,0.07);border:1px solid rgba(255,100,0,0.2);border-radius:20px;padding:7px 16px;cursor:pointer;font-family:'Noto Sans JP',sans-serif;}
+.fcpbtn.done{color:#16A34A;background:rgba(22,163,74,0.08);border-color:rgba(22,163,74,0.25);}
+.finish{margin:1.5rem 1rem 0;background:linear-gradient(135deg,#FFF5EC,#FFE8D0);border:1px solid rgba(255,120,0,0.22);border-radius:14px;padding:1.5rem 1rem;text-align:center;}
+</style>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="hero-sub">🎁 特典</div>
+  <div class="hero-big">迷わず使える！</div>
+  <div class="hero-small">外注依頼テンプレート</div>
+</div>
+
+<div class="toc">
+  <button class="tb" id="tb1" onclick="jmp('s1',1)">STEP1<br>採用</button>
+  <button class="tb" id="tb2" onclick="jmp('s2',2)">STEP2<br>素材</button>
+  <button class="tb" id="tb3" onclick="jmp('s3',3)">STEP3<br>依頼</button>
+  <button class="tb" id="tb4" onclick="jmp('s4',4)">STEP4<br>FB確認</button>
+  <button class="tb" id="tb5" onclick="jmp('s5',5)">STEP5<br>納品</button>
+</div>
+
+<div id="s1" class="sec">
+  <div class="eyebrow">🔥 STEP 01</div>
+  <div class="sec-h">まず外注さんを採用しよう</div>
+  <div class="sec-p">クラウドワークスを使って動画編集を依頼できる人を見つける、採用までの3ステップ。</div>
+  <div class="step-row"><div class="dot-col"><div class="dot">1</div><div class="vline"></div></div><div><div class="sh">クラウドワークスに登録</div><div class="sp">アカウントを作成し、発注者として登録する。本人確認まで済ませておくとスムーズ。</div></div></div>
+  <div class="step-row"><div class="dot-col"><div class="dot">2</div><div class="vline"></div></div><div><div class="sh">応募文を作成・掲載</div><div class="sp">依頼内容・単価・納期の目安を明記した募集文を投稿する。「Instagram リール編集」で検索されやすいタイトルにする。</div></div></div>
+  <div class="step-row"><div class="dot-col"><div class="dot">3</div></div><div><div class="sh">採用する</div><div class="sp">応募者のポートフォリオを確認して採用。単価は最初から上げすぎない。</div><div class="pill">最初は500円〜がおすすめ。慣れたら昇給で関係を育てる</div></div></div>
+</div>
+
+<div class="div"></div>
+
+<div id="s2" class="sec">
+  <div class="eyebrow">📦 STEP 02</div>
+  <div class="sec-h">渡す素材チェックリスト</div>
+  <div class="cl-hd"><div class="cl-ey">以下を揃えてから依頼しよう</div><span class="cnt" id="cntA">0 / 4</span></div>
+  <div class="card" id="aC0"><div class="card-hd"><div class="ck" id="aK0" onclick="tk('a',0)"></div><span class="ct">台本</span></div><div class="cb">セリフ全文をスプレッドシートに貼り付ける。そこで素材を差し込む場所を指示しておくと◎<div class="note">※編集者さんとのラリーが減ります</div></div></div>
+  <div class="card" id="aC1"><div class="card-hd"><div class="ck" id="aK1" onclick="tk('a',1)"></div><span class="ct">素材動画（自分が話している動画）</span></div><div class="cb">撮影済みフル尺の動画ファイル。ギガファイル便にまとめてURLを渡す。</div></div>
+  <div class="card" id="aC2"><div class="card-hd"><div class="ck" id="aK2" onclick="tk('a',2)"></div><span class="ct">TTPする参考動画</span></div><div class="cb">仕上がりイメージのURL。素材集め〜編集の両方の基準になるので必ず付ける！</div></div>
+  <div class="card" id="aC3"><div class="card-hd"><div class="ck" id="aK3" onclick="tk('a',3)"></div><span class="ct">差し込み素材（画像・映像）</span></div><div class="cb">スクショ・図解・アプリ画面など。音声・画像・映像ごとにギガファイル便でURLを渡す。</div></div>
+  <div class="tip">
+    <div class="tip-lbl">素材の渡し方</div>
+    <div class="tip-p">編集者ごとにスプレッドシートを1枚作成。台本ごとにシートを分けて、台本テキスト・ギガファイル便URL（動画・音声・画像・映像）をまとめて貼る。</div>
+    <a class="spsh" href="https://docs.google.com/spreadsheets/d/1vkAYS6WGN4Foahbdwl2HEdj9GIayL1XBMgEwLeG2FHE/edit?gid=114560869#gid=114560869" target="_blank">
+      <span class="spsh-ico">📊</span>
+      <span><span class="spsh-main">スプレッドシートを開く</span><span class="spsh-sub">記入例＋テンプレート入り・あとは穴埋めするだけ</span></span>
+    </a>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div id="s3" class="sec">
+  <div class="eyebrow">✉️ STEP 03</div>
+  <div class="sec-h">依頼時のポイント</div>
+  <div class="ms"><div class="ms-row"><div class="mn">1</div><div><div class="mh">参考動画をしっかりTTPして！と伝える</div><div class="mp">「この動画を真似して下さい」と一言添えるだけで仕上がりの精度が大きく変わる。必ず明記する。</div></div></div></div>
+  <div class="ms"><div class="ms-row"><div class="mn">2</div><div><div class="mh">自分が「社長」であることを忘れない</div><div class="mp">外注さんとの関係は、社長と部下と同じ。指示を出している以上、仕上がりに責任を持つのは自分自身。</div></div></div></div>
+  <div class="ms"><div class="ms-row"><div class="mn">3</div><div><div class="mh">相手目線で依頼する</div><div class="mp">「何を、どこに、どう入れるか」が伝わる指示を出す。編集者が迷わないほど仕上がりが早くなる。</div></div></div></div>
+  <div class="ms"><div class="ms-row"><div class="mn">4</div><div><div class="mh">雑な指示はしない</div><div class="mp">「いい感じに」「適当に」はNG。修正ラリーが増えて双方の時間を消耗する。</div></div></div></div>
+  <div style="font-size:12px;font-weight:900;letter-spacing:0.12em;color:#B07848;margin-top:1.125rem;margin-bottom:8px;">依頼文テンプレート（初回向け）</div>
+  <div class="tmpl">
+    <div class="tmpl-hd"><span class="tmpl-ht">📋 コピーして使ってください</span><button class="cpbtn" id="cpBtn" onclick="cpMain()">コピー</button></div>
+    <div class="tmpl-bd">
+      <span class="tl">はじめまして！<br>このたびはご応募いただき、<br>ありがとうございます。</span>
+      <span class="tl">早速ですが、今回の編集依頼内容を<br>スプレッドシートにまとめております。<br>ご確認のうえ、進めていただけますと幸いです。</span>
+      <div class="url-row"><span class="url-lbl">▼ スプレッドシート：</span><span class="url-box">URL貼り付け</span></div>
+      <span class="tl">参考動画もスプレッドシートに記載しております。<br>テロップのフォント・カット・テンポ感など<br>参考動画を徹底的に真似してください！</span>
+      <div class="note-box">
+        <div class="note-ttl">提出方法</div>
+        <div><span class="badge bg">初稿</span>Googleドライブの共有リンクで送ってください</div>
+        <div style="margin-top:6px;"><span class="badge bo">納品</span>ギガファイル便でお送りください</div>
+      </div>
+      <span class="tl">ご不明な点がございましたら、<br>遠慮なくお声がけください。<br>よろしくお願いします！</span>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div id="s4" class="sec">
+  <div class="eyebrow">🎬 STEP 04</div>
+  <div class="sec-h">初稿FBのポイント</div>
+  <div class="cl-hd"><div class="cl-ey">確認できたらチェック</div><span class="cnt" id="cntF">0 / 4</span></div>
+  <div class="card" id="fC0"><div class="card-hd"><div class="ck" id="fK0" onclick="tk('f',0)"></div><span class="ct">音量チェック</span></div><div class="cb">声量・BGM・効果音のバランスを確認。声が埋もれていないか、BGMが大きすぎないかを耳で判断する。<div class="note">声 > 効果音 > BGM の順が基本バランス</div></div></div>
+  <div class="card" id="fC1"><div class="card-hd"><div class="ck" id="fK1" onclick="tk('f',1)"></div><span class="ct">カットチェック</span></div><div class="cb">不要な間・無音・言い直しが残っていないか確認。テンポよく切られているかをチェックする。</div></div>
+  <div class="card" id="fC2"><div class="card-hd"><div class="ck" id="fK2" onclick="tk('f',2)"></div><span class="ct">テンポ感チェック</span></div><div class="cb">全体を通して見たときのリズムを確認。途中で飽きる感覚があればテンポが遅い。</div></div>
+  <div class="card" id="fC3"><div class="card-hd"><div class="ck" id="fK3" onclick="tk('f',3)"></div><span class="ct">TTP（徹底的にパクる）確認</span></div><div class="cb">参考動画と初稿を並べて同時再生してみる。ズレを視覚的に確認するのが一番確実。<div class="note" style="margin-top:5px;">確認項目：テロップのフォントは同じか ／ 色味は合っているか ／ カットのリズムは近いか<br>※丸パクりではありません！</div></div></div>
+  <div class="tip">
+    <div class="tip-lbl">FBを伝えるとき</div>
+    <div class="tip-p">「〇秒〜〇秒：〇〇してください」の形式で伝えると修正がスムーズ。感情的なFBより場所＋内容＋理由の3点セットで。</div>
+  </div>
+  <div class="fb-grid">
+    <div class="fb-lbl">修正FB テンプレ集</div>
+    <div class="fbi"><div class="fbh" onclick="tfb(0)"><span class="fbt">初稿修正</span><span class="fbn">全体的な初稿修正依頼</span><span class="fba" id="fa0">▼</span></div><div class="fbb" id="fb0"><div class="fbc">初稿の確認ありがとうございます！<br>全体的に見て、以下の点の修正をお願いできますか？<br><br>① 〇〇秒〜〇〇秒：カットが長いので詰めてください<br>② テロップのフォントを参考動画に合わせてください<br>③ BGMの音量を少し下げてください（声が埋もれています）<br><br>修正版の提出は○日までにお願いします。<br><button class="fcpbtn" onclick="cpFb(0,this)">コピー</button></div></div></div>
+    <div class="fbi"><div class="fbh" onclick="tfb(1)"><span class="fbt">テンポ改善</span><span class="fbn">テンポ・間が遅い</span><span class="fba" id="fa1">▼</span></div><div class="fbb" id="fb1"><div class="fbc">確認ありがとうございます！<br>テンポが少し遅く感じる箇所があります。<br><br>参考動画と並べて見ていただくと分かりやすいのですが、〇〇秒あたりから間が空いています。<br>無音・余白部分をカットして、全体的にテンポを上げてください。<br><br>イメージ：参考動画の○○秒〜○○秒のリズム感を目指してください！<br><button class="fcpbtn" onclick="cpFb(1,this)">コピー</button></div></div></div>
+    <div class="fbi"><div class="fbh" onclick="tfb(2)"><span class="fbt">差し込み素材</span><span class="fbn">素材の差し込み位置ズレ</span><span class="fba" id="fa2">▼</span></div><div class="fbb" id="fb2"><div class="fbc">ご確認ありがとうございます！<br>差し込み素材の位置についてご確認をお願いします。<br><br>・〇〇秒のところに「〇〇の画像」を入れてほしかったのですが現状は〇〇秒に入っています<br>・台本の「▶ここに素材」の箇所を再度確認いただけますか？<br><br>スプレッドシートの台本シートに再度指示を記載しました。<br><button class="fcpbtn" onclick="cpFb(2,this)">コピー</button></div></div></div>
+    <div class="fbi"><div class="fbh" onclick="tfb(3)"><span class="fbt">音量調整</span><span class="fbn">BGM・効果音の音量</span><span class="fba" id="fa3">▼</span></div><div class="fbb" id="fb3"><div class="fbc">ありがとうございます！<br>音量バランスの調整をお願いします。<br><br>・BGMを現在の音量から-3〜-5dB程度下げてください<br>・効果音が一部大きく感じる箇所があります（○○秒付近）<br><br>基本の目安：声 > 効果音 > BGM の順で調整してください。<br><button class="fcpbtn" onclick="cpFb(3,this)">コピー</button></div></div></div>
+    <div class="fbi"><div class="fbh" onclick="tfb(4)"><span class="fbt">軽微修正</span><span class="fbn">細かい修正まとめ依頼</span><span class="fba" id="fa4">▼</span></div><div class="fbb" id="fb4"><div class="fbc">確認ありがとうございます！全体的にとても良い仕上がりです。<br>細かい修正点が数点あります。<br><br>①〇〇秒：テロップの誤字「○○」→「○○」<br>②〇〇秒：効果音をなくしてください<br>③〇〇秒：トランジションを参考動画に合わせてください<br><br>小さい修正ばかりなのでよろしくお願いします。<br><button class="fcpbtn" onclick="cpFb(4,this)">コピー</button></div></div></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<div id="s5" class="sec">
+  <div class="eyebrow">🎉 STEP 05</div>
+  <div class="sec-h">納品・完了フロー</div>
+  <div class="ms"><div class="ms-row"><div class="mn">1</div><div><div class="mh">最終確認を行う</div><div class="mp">修正が反映されているかを全編通して確認する。FB前のチェック項目（音量・カット・TTP）を再度見直す。</div></div></div></div>
+  <div class="ms"><div class="ms-row"><div class="mn">2</div><div><div class="mh">ギガファイル便で受け取る</div><div class="mp">編集者からギガファイル便のURLで納品データを受け取る。URLの有効期限に注意してすぐにダウンロード。</div></div></div></div>
+  <div class="ms"><div class="ms-row"><div class="mn">3</div><div><div class="mh">報酬を支払う</div><div class="mp">クラウドワークスで検収（承認）を行い、報酬を支払う。納品確認後、速やかに対応する。</div></div></div></div>
+  <div class="ms"><div class="ms-row"><div class="mn">4</div><div><div class="mh">投稿・完了</div><div class="mp">Instagram に投稿して完了。良い編集者にはひとこと感謝を伝えると継続関係が続きやすくなる。</div></div></div></div>
+  <div class="tip">
+    <div class="tip-lbl">継続依頼のコツ</div>
+    <div class="tip-p">良い編集者は手放さない。納品後に一言感謝を伝えるだけで印象が大きく変わる。小さな気遣いの積み重ねが、長期的な信頼関係につながる。</div>
+  </div>
+</div>
+
+<div class="finish">
+  <div style="font-size:26px;margin-bottom:8px;">✅</div>
+  <div style="font-size:16px;font-weight:900;color:#1A1205;margin-bottom:6px;">全ステップ完了！</div>
+  <div style="font-size:13px;color:#6B4C2A;line-height:1.8;">採用 → 素材準備 → 依頼 → FB → 納品<br>このフローを繰り返してコンテンツを量産しよう🔥</div>
+</div>
+
+</div>
+<script>
+var st={a:[0,0,0,0],f:[0,0,0,0]},atb=0;
+function tk(g,i){
+  st[g][i]=st[g][i]?0:1;
+  var k=document.getElementById((g==='a'?'aK':'fK')+i);
+  var c=document.getElementById((g==='a'?'aC':'fC')+i);
+  k.classList.toggle('on',!!st[g][i]);
+  c.classList.toggle('on',!!st[g][i]);
+  var d=st[g].filter(Boolean).length,all=d===4;
+  var el=document.getElementById(g==='a'?'cntA':'cntF');
+  el.textContent=d+' / 4';
+  el.className='cnt'+(all?' done':'');
+}
+function jmp(id,n){
+  if(atb===n){document.getElementById('tb'+n).classList.remove('on');atb=0;}
+  else{if(atb)document.getElementById('tb'+atb).classList.remove('on');document.getElementById('tb'+n).classList.add('on');atb=n;document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+}
+var fbt=["初稿の確認ありがとうございます！\n全体的に見て、以下の点の修正をお願いできますか？\n\n① 〇〇秒〜〇〇秒：カットが長いので詰めてください\n② テロップのフォントを参考動画に合わせてください\n③ BGMの音量を少し下げてください（声が埋もれています）\n\n修正版の提出は○日までにお願いします。","確認ありがとうございます！\nテンポが少し遅く感じる箇所があります。\n\n参考動画と並べて見ていただくと分かりやすいのですが、〇〇秒あたりから間が空いています。\n無音・余白部分をカットして、全体的にテンポを上げてください。\n\nイメージ：参考動画の○○秒〜○○秒のリズム感を目指してください！","ご確認ありがとうございます！\n差し込み素材の位置についてご確認をお願いします。\n\n・〇〇秒のところに「〇〇の画像」を入れてほしかったのですが現状は〇〇秒に入っています\n・台本の「▶ここに素材」の箇所を再度確認いただけますか？\n\nスプレッドシートの台本シートに再度指示を記載しました。","ありがとうございます！\n音量バランスの調整をお願いします。\n\n・BGMを現在の音量から-3〜-5dB程度下げてください\n・効果音が一部大きく感じる箇所があります（○○秒付近）\n\n基本の目安：声 > 効果音 > BGM の順で調整してください。","確認ありがとうございます！全体的にとても良い仕上がりです。\n細かい修正点が数点あります。\n\n①〇〇秒：テロップの誤字「○○」→「○○」\n②〇〇秒：効果音をなくしてください\n③〇〇秒：トランジションを参考動画に合わせてください\n\n小さい修正ばかりなのでよろしくお願いします。"];
+function cpFb(i,btn){cp(fbt[i],btn);}
+function cpMain(){cp("はじめまして！\nこのたびはご応募いただき、\nありがとうございます。\n\n早速ですが、今回の編集依頼内容を\nスプレッドシートにまとめております。\nご確認のうえ、進めていただけますと幸いです。\n\n▼ スプレッドシート：URL貼り付け\n\n参考動画もスプレッドシートに記載しております。\nテロップのフォント・カット・テンポ感など\n参考動画を徹底的に真似してください！\n\n【提出方法】\n初稿 → Googleドライブの共有リンクで送ってください\n納品 → ギガファイル便でお送りください\n\nご不明な点がございましたら、\n遠慮なくお声がけください。\nよろしくお願いします！",document.getElementById('cpBtn'));}
+function cp(t,btn){
+  var prev=btn.textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){btn.textContent='完了！';btn.classList.add('done');setTimeout(function(){btn.textContent=prev;btn.classList.remove('done');},2000);});}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);btn.textContent='完了！';btn.classList.add('done');setTimeout(function(){btn.textContent=prev;btn.classList.remove('done');},2000);}
+}
+function tfb(i){
+  var b=document.getElementById('fb'+i),a=document.getElementById('fa'+i),o=b.classList.contains('open');
+  b.classList.toggle('open',!o);a.style.transform=o?'':'rotate(180deg)';
+}
+</script>
